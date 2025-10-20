@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: Sample HTTPS File Server API
+  description: OpenAPI specification for a simple HTTPS file server.
+  version: 1.0.0
+servers:
+  - url: https://localhost:4443
+paths:
+  /:
+    get:
+      summary: List files in the current directory
+      responses:
+        '200':
+          description: A list of files in the directory
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+  /{filename}:
+    get:
+      summary: Download a file
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested file
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: File not found

@@ -1,0 +1,27 @@
+extends: ["spectral:oas", "spectral:recommended"]
+
+rules:
+  info-contact:
+    description: "OpenAPI info object should have a contact email."
+    message: "Contact email is missing in the info object."
+    given: $.info.contact
+    then:
+      field: email
+      function: truthy
+
+  no-http:
+    description: "Server URLs must use HTTPS."
+    message: "Server URL must use HTTPS."
+    given: $.servers[*].url
+    then:
+      function: pattern
+      functionOptions:
+        match: ^https://
+
+  operation-summary:
+    description: "All operations should have a summary."
+    message: "Operation is missing a summary."
+    given: $.paths[*][*]
+    then:
+      field: summary
+      function: truthy
